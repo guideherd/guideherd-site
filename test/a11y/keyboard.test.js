@@ -19,7 +19,7 @@ test.after(async () => {
   if (server) await server.close();
 });
 
-const NAV_PAGES = ['index.html', 'platform.html', 'privacy.html', 'lets-talk.html'];
+const NAV_PAGES = ['index.html', 'privacy.html', 'lets-talk.html'];
 
 test('every nav destination and the CTA are reachable by Tab alone', async () => {
   for (const page of NAV_PAGES) {
@@ -133,9 +133,9 @@ test('prefers-reduced-motion is honoured by the entrance animations', async () =
       reducedMotion: reduced ? 'reduce' : 'no-preference' });
     const tab = await ctx.newPage();
     // GitLab #904 (stale target rewritten, intent kept): the homepage no longer has entrance
-    // animations (the approved design has none), so the preference is checked on /platform,
-    // which still carries the site's reveal elements.
-    await tab.goto(`${server.origin}/platform.html`, { waitUntil: 'domcontentloaded' });
+    // animations (the approved design has none), so the preference is checked on a page that
+    // still carries the site's reveal elements — /lets-talk since /platform retired (2026-12-05).
+    await tab.goto(`${server.origin}/lets-talk.html`, { waitUntil: 'domcontentloaded' });
     // The stagger applies its transition to children progressively, so a
     // single element read early says nothing — measured on this site, one
     // element reports 0s at 250ms while five siblings already animate. The

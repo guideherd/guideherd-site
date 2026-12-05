@@ -26,11 +26,6 @@ const BUILD = read('scripts/build-site.sh');
 // disagreement is the signal.
 const INDEXABLE = {
   '/': 'index.html',
-  '/platform': 'platform.html',
-  '/solutions': 'solutions.html',
-  '/how-it-works': 'how-it-works.html',
-  '/resources': 'resources.html',
-  '/company': 'company.html',
   '/lets-talk': 'lets-talk.html',
   '/privacy': 'privacy.html',
   '/terms': 'terms.html',

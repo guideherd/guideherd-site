@@ -38,11 +38,17 @@ test.after(async () => {
 
 // The pages that embed the product screenshot — the element that flickered.
 // GitLab #904: the homepage no longer publishes the ops capture (its product window is HTML),
-// so it leaves this list; /platform still publishes it.
-const PAGES = ['platform.html'];
+// so it left this list; /platform, the last page publishing it, retired 2026-12-05. The pages
+// are DISCOVERED, so the guarantee returns the moment a page publishes the capture again.
+const fs = require('node:fs');
+const path = require('node:path');
+const ROOT = path.join(__dirname, '..', '..');
+const PAGES = fs.readdirSync(ROOT)
+  .filter((f) => f.endsWith('.html') && fs.readFileSync(path.join(ROOT, f), 'utf8').includes('ops-overview'));
 
 test('WebKit: the product-screenshot box is scroll-stable — no transient collapse, nothing below it bounces', { timeout: 300000 }, async (t) => {
   if (!browser) { t.skip('webkit browser not installed'); return; }
+  if (PAGES.length === 0) { t.skip('no page publishes the product screenshot today'); return; }
   for (const page of PAGES) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const tab = await ctx.newPage();
