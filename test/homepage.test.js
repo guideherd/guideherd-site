@@ -24,29 +24,28 @@ const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<
   .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const VISIBLE = text(HOME);
 
-test('Filevine is shown, and never as writing clients or matters (#904 decision 1)', () => {
-  assert.match(VISIBLE, /Filevine coming soon/, 'the Filevine tile says it is coming soon');
-  assert.match(VISIBLE, /Filevine · coming soon/, 'and so does the phone chip');
-  assert.doesNotMatch(VISIBLE, /Filevine[^.]{0,80}\b(creates?|opens?|writes?)\b/i,
-    'no sentence may say GuideHerd creates, opens or writes anything in Filevine');
+// Stale assertions rewritten (Ryan Scoggins, 2026-12-05: "Remove the extra stuff with Orion and filevine.
+// Just list those emblems"): the tiles and chips now name each system with no status note, and the
+// 'How a new case comes in' section (with its matter-opening step and Guide cards) is gone. The intent
+// is kept as site-wide refusals: no sentence may claim GuideHerd writes to Filevine or Orion, and no
+// sentence may promise a client record created in a practice-management system.
+test('Filevine and Orion are listed, and never as writing clients or matters (#904 decision 1)', () => {
+  assert.match(VISIBLE, /Filevine/, 'the Filevine emblem is listed');
+  assert.match(VISIBLE, /Orion/, 'the Orion emblem is listed');
+  for (const vendor of ['Filevine', 'Orion']) {
+    assert.doesNotMatch(VISIBLE, new RegExp(vendor + '[^.]{0,80}\\b(creates?|opens?|writes?)\\b', 'i'),
+      'no sentence may say GuideHerd creates, opens or writes anything in ' + vendor);
+  }
 });
 
-test('Orion is shown as client lookup only (#904 decision 1)', () => {
-  assert.match(VISIBLE, /Orion client lookup/, 'the Orion tile names what runs today');
-  assert.match(VISIBLE, /Orion · client lookup/, 'and so does the phone chip');
-  assert.doesNotMatch(VISIBLE, /Orion[^.]{0,80}\b(creates?|opens?|writes?)\b/i);
-});
-
-test('the matter-opening step names no vendor, and does not promise a write every system lacks', () => {
-  const step = VISIBLE.slice(VISIBLE.indexOf('The matter opens'), VISIBLE.indexOf('The matter opens') + 400);
-  assert.match(step, /your practice-management system/);
-  assert.match(step, /or staged for your staff to enter/, 'systems without a write path stage the intake');
-  assert.doesNotMatch(step, /\bclient\b/i, 'no system has a validated path that creates the client record');
-  assert.doesNotMatch(step, /Clio|Filevine|Orion/, 'step 4 names no vendor (#904 acceptance 5)');
+test('the homepage promises no client record created in a practice-management system', () => {
+  assert.doesNotMatch(VISIBLE, /(creates?|opens?|sets? up) (the |a |your )?client('s)? (record|in)/i,
+    'no system has a validated path that creates the client record');
+  assert.doesNotMatch(VISIBLE, /(Clio|Filevine|Orion)[^.]{0,60}\bclient record/i);
 });
 
 test('held capabilities are labelled; Lex (#905) and drafting (#906) are not', () => {
-  const lex = HOME.slice(HOME.indexOf('id="lex"'), HOME.indexOf('id="how"'));
+  const lex = HOME.slice(HOME.indexOf('id="lex"'), HOME.indexOf('id="demo"'));
   // #905: Lex is live in production for every customer firm, so its section carries no availability caveat.
   assert.doesNotMatch(text(lex), /coming soon|not yet available/i, 'Lex is available (#905): no coming-soon label');
   // Stale assertion rewritten (#906, DJ 2026-11-08: "update the homepage to remove drafting coming soon"): drafting
@@ -60,14 +59,11 @@ test('held capabilities are labelled; Lex (#905) and drafting (#906) are not', (
   assert.match(VISIBLE, /Word templates/);
 });
 
-test('the Reception Guide card makes no voice claim and promises no transfer', () => {
-  // The #372 rule (claims.test.js) keeps voice claims to the dated /resources entry, and the
-  // voice adapter cannot transfer a live call (liveTransfer: false).
+test('the homepage makes no voice claim and promises no call transfer', () => {
+  // The #372 rule (claims.test.js) refuses voice claims site-wide, and the voice adapter cannot
+  // transfer a live call (liveTransfer: false). The Guide cards that carried this pin are gone.
   assert.doesNotMatch(VISIBLE, /voice/i, 'the homepage makes no voice claim');
   assert.doesNotMatch(VISIBLE, /put (the caller|them|you) through|transfer/i);
-  for (const guide of ['Reception Guide', 'Scheduling Guide', 'Intake Guide']) {
-    assert.ok(VISIBLE.includes(guide), 'How a new case comes in names the ' + guide);
-  }
 });
 
 test('the integrations field carries exactly 11 systems, as tiles and as phone chips', () => {
