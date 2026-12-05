@@ -120,7 +120,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .btn-lg { font-size: 16px; padding: 0 22px; min-height: 48px; border-radius: 10px; }
 
 /* Nav — the site's shared mobile-nav contract (nav[data-nav], [data-nav-toggle], [data-nav-links], .gh-open). */
-.site-head { position: sticky; top: 0; z-index: 60; background: var(--navBg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+/* The blur sits on a pseudo-element: backdrop-filter on .site-head itself would make the header the
+   containing block for the fixed mobile menu, collapsing it to a strip that spills over the page. */
+.site-head { position: sticky; top: 0; z-index: 60; border-bottom: 1px solid var(--line); }
+.site-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navBg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 32px; }
 .wordmark { text-decoration: none; color: var(--text); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
 [data-nav-links] { flex: 1 1 auto; display: flex; align-items: center; gap: 26px; font-size: 15px; }
@@ -131,7 +134,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
 [data-nav-toggle] { display: none; }
 @media (max-width: 760px) {
   [data-nav-toggle] { margin-left: auto; width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative; z-index: 2; }
-  [data-nav-links] { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility .2s; }
+  [data-nav-links] { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; background: var(--bg); overflow-y: auto; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility .2s; }
   nav.gh-open [data-nav-links] { opacity: 1; visibility: visible; pointer-events: auto; }
   [data-nav-links] a { font-size: 22px; color: var(--text); padding: 8px 0; }
   [data-nav-links] .nav-signin { margin-left: 0; }

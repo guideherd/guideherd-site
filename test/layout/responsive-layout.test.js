@@ -254,6 +254,17 @@ test('the mobile navigation is deliberate and fully usable at phone widths', asy
           };
         });
       });
+      // The open panel must be a real backing surface down to the bottom of
+      // the screen. A containing-block trap (backdrop-filter on an ancestor of
+      // the position:fixed panel) once collapsed it to a 48px strip on the
+      // homepage: every link was "hittable" while drawn straight over the
+      // hero, unreadable and unusable. Links alone cannot catch that.
+      const panel = await tab.evaluate(() => {
+        const r = document.querySelector('[data-nav-links]').getBoundingClientRect();
+        return { bottom: r.bottom, vh: window.innerHeight };
+      });
+      assert.ok(panel.bottom >= panel.vh - 1,
+        `${page} @${width}px: open menu panel ends at ${Math.round(panel.bottom)}px, short of the ${panel.vh}px screen, so the page shows through`);
       // Floor tracks the real nav: lets-talk omits its own CTA, so it carries
       // the fewest. Dropped one when /academy retired (2026-08-27).
       assert.ok(links.length >= 5, `${page} @${width}px: expected the full link set in the panel, saw ${links.length}`);
@@ -275,11 +286,11 @@ test('the mobile navigation is deliberate and fully usable at phone widths', asy
       await ctx.close();
     }
   }
-  // 11 redesign pages x 2 widths (12 until /academy retired, 2026-08-27).
-  // Falling below this means pages LOST the mobile nav, not that they grew
-  // a better one.
-  assert.ok(pagesWithToggle >= 22,
-    `only ${pagesWithToggle} page/width combinations carried the mobile nav toggle — expected 22`);
+  // 5 redesign pages x 2 widths (12 until /academy retired, 2026-08-27; 11
+  // until the five pre-remodel pages retired, 2026-12-05). Falling below
+  // this means pages LOST the mobile nav, not that they grew a better one.
+  assert.ok(pagesWithToggle >= 10,
+    `only ${pagesWithToggle} page/width combinations carried the mobile nav toggle — expected 10`);
 });
 
 test('every image declares its intrinsic size, so content below it cannot move when it loads', async () => {
