@@ -15,9 +15,16 @@ directory `_site`.
 
 ## What is here
 
-Marketing pages (`index.html`, `about.html`, `approach.html`,
-`services.html`, `training.html`), the `404.html`, shared `assets/`, the
-per-surface `_headers`, and the public **status page** (`status/`).
+The homepage (`index.html`, the #904 remodel), `lets-talk.html`, the
+`trust`, `privacy` and `terms` pages, the `404.html`, shared `assets/`, the
+per-surface `_headers`, and the public **status page** (`status/`). The
+pre-remodel pages (`platform`, `solutions`, `how-it-works`, `resources`,
+`company`) were retired 2026-12-05; their URLs now 404 like any unknown path.
+
+## Ethos
+
+`docs/ethos.md` — who we are and how we talk. Every page, post and flyer
+is written from it.
 
 The status page reads a sanitized status artifact published by the
 external monitor to the companion public repository
