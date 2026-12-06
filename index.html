@@ -128,8 +128,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
 .wordmark { text-decoration: none; color: var(--text); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
 [data-nav-links] { flex: 1 1 auto; display: flex; align-items: center; gap: 26px; font-size: 15px; }
 [data-nav-links] a { color: var(--dim); text-decoration: none; }
-[data-nav-links] .nav-signin { margin-left: auto; }
-[data-nav-links] a.nav-demo { margin-left: 6px; } /* the design's 32px between Sign in and the button */
+[data-nav-links] a.nav-demo { margin-left: auto; } /* the button sits at the bar's right edge */
 [data-nav-links] a.nav-demo { background: var(--btnBg); color: var(--btnText); font-weight: 600; font-size: 14px; padding: 0 16px; min-height: 40px; border-radius: 8px; display: inline-flex; align-items: center; }
 [data-nav-toggle] { display: none; }
 @media (max-width: 760px) {
@@ -137,7 +136,6 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
   [data-nav-links] { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; background: var(--bg); overflow-y: auto; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility .2s; }
   nav.gh-open [data-nav-links] { opacity: 1; visibility: visible; pointer-events: auto; }
   [data-nav-links] a { font-size: 22px; color: var(--text); padding: 8px 0; }
-  [data-nav-links] .nav-signin { margin-left: 0; }
   [data-nav-links] a.nav-demo { margin-left: 0; margin-top: 16px; font-size: 16px; padding: 0 22px; min-height: 48px; border-radius: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { [data-nav-links] { transition: none; } }
@@ -173,9 +171,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
     </button>
     <div data-nav-links id="gh-nav-links">
       <a href="#agents">Agents</a>
-      <a href="#product">Product</a>
       <a href="#legacy">Integrations</a>
-      <a href="https://app.guideherd.ai" class="nav-signin">Sign in</a>
       <a href="/lets-talk" class="nav-demo">Book a demo</a>
     </div>
   </nav>

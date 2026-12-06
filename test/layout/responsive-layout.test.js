@@ -267,8 +267,10 @@ test('the mobile navigation is deliberate and fully usable at phone widths', asy
         `${page} @${width}px: open menu panel ends at ${Math.round(panel.bottom)}px, short of the ${panel.vh}px screen, so the page shows through`);
       // Floor tracks the real nav: lets-talk omits its own CTA, so it carries
       // the fewest. Dropped one when /academy retired (2026-08-27), and to 4
-      // when How it works and Security left the menu (Ryan Scoggins, 2026-12-05).
-      assert.ok(links.length >= 4, `${page} @${width}px: expected the full link set in the panel, saw ${links.length}`);
+      // when How it works and Security left the menu (Ryan Scoggins, 2026-12-05),
+      // and to 2 when Product and Sign in left it (Ryan Scoggins, 2026-12-06):
+      // Agents and Integrations, plus Book a demo everywhere but lets-talk.
+      assert.ok(links.length >= 2, `${page} @${width}px: expected the full link set in the panel, saw ${links.length}`);
       for (const l of links) {
         assert.ok(l.onScreen, `${page} @${width}px: "${l.text}" is outside the viewport in the open menu`);
         assert.ok(l.hittable, `${page} @${width}px: "${l.text}" is not hittable at its own center`);
@@ -371,8 +373,8 @@ test('the desktop navigation still shows every link in the bar at 1280px', async
     return { toggleHidden: getComputedStyle(toggle).display === 'none', links };
   });
   assert.ok(state.toggleHidden, 'the Menu toggle must not appear on desktop');
-  // Agents, Product, Integrations, Sign in, Book a demo (2026-12-05).
-  assert.ok(state.links.length >= 5);
+  // Agents, Integrations, Book a demo (Ryan Scoggins, 2026-12-06).
+  assert.ok(state.links.length >= 3);
   for (const l of state.links) {
     assert.ok(l.inBar && l.hittable, `desktop nav link "${l.text}" is not in the bar and hittable`);
   }

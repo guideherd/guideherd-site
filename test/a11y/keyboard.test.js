@@ -30,11 +30,11 @@ test('every nav destination and the CTA are reachable by Tab alone', async () =>
 
     const navHrefs = await tab.evaluate(() =>
       [...document.querySelectorAll('nav a[href]')].map((a) => a.getAttribute('href')));
-    // Pages omit their own CTA from the nav, so lets-talk carries 6 where the
-    // rest carry 7 (each dropped one when /academy retired, 2026-08-27). The
-    // count is a sanity floor; the real assertion is that whatever IS in the
-    // nav can be reached.
-    assert.ok(navHrefs.length >= 6, `${page}: expected the nav, saw ${navHrefs.length}`);
+    // Pages omit their own CTA from the nav, so lets-talk carries 3 (brand,
+    // Agents, Integrations) where the homepage adds Book a demo (Ryan
+    // Scoggins, 2026-12-06). The count is a sanity floor; the real assertion
+    // is that whatever IS in the nav can be reached.
+    assert.ok(navHrefs.length >= 3, `${page}: expected the nav, saw ${navHrefs.length}`);
 
     // Walk the document with Tab and collect what actually receives focus.
     const reached = new Set();
@@ -128,19 +128,15 @@ test('the Let’s Talk form is operable and every input is programmatically labe
 });
 
 test('prefers-reduced-motion is honoured by the entrance animations', async () => {
-  for (const reduced of [false, true]) {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 },
-      reducedMotion: reduced ? 'reduce' : 'no-preference' });
+  // GitLab #904 (stale target rewritten, intent kept): the remodeled pages carry no
+  // entrance animations (/lets-talk lost its reveal elements when it took the homepage's
+  // format, Ryan Scoggins 2026-12-06). The intent stands for any page that brings them
+  // back: under reduce, no reveal element may still animate or sit faded out.
+  let checked = 0;
+  for (const page of NAV_PAGES) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const tab = await ctx.newPage();
-    // GitLab #904 (stale target rewritten, intent kept): the homepage no longer has entrance
-    // animations (the approved design has none), so the preference is checked on a page that
-    // still carries the site's reveal elements — /lets-talk since /platform retired (2026-12-05).
-    await tab.goto(`${server.origin}/lets-talk.html`, { waitUntil: 'domcontentloaded' });
-    // The stagger applies its transition to children progressively, so a
-    // single element read early says nothing — measured on this site, one
-    // element reports 0s at 250ms while five siblings already animate. The
-    // assertion is over the whole set, after the stagger has finished
-    // handing transitions out.
+    await tab.goto(`${server.origin}/${page}`, { waitUntil: 'domcontentloaded' });
     await tab.waitForTimeout(1400);
     const r = await tab.evaluate(() => {
       const els = [...document.querySelectorAll('[data-reveal], [data-stagger]')];
@@ -153,20 +149,11 @@ test('prefers-reduced-motion is honoured by the entrance animations', async () =
         faded: els.filter((el) => parseFloat(getComputedStyle(el).opacity) < 0.99).length,
       };
     });
-    assert.equal(r.matches, reduced, 'the emulated preference did not reach the page');
-    assert.ok(r.total >= 5, `expected the reveal elements, saw ${r.total}`);
-    if (reduced) {
-      assert.equal(r.animating, 0,
-        `${r.animating} of ${r.total} elements still carry a >100ms entrance transition under `
-        + 'prefers-reduced-motion: reduce');
-      assert.equal(r.faded, 0,
-        'content must be present immediately under reduced motion, not faded in — a user who '
-        + 'asked for no motion should not have to wait for content to appear');
-    } else {
-      assert.ok(r.animating > 0,
-        'no element animates even for a user who expressed NO preference — if this fails, '
-        + 'reduced motion is being applied to everyone and the assertion above proves nothing');
-    }
+    assert.equal(r.matches, true, 'the emulated preference did not reach the page');
+    checked += r.total;
+    assert.equal(r.animating, 0, `${page}: ${r.animating} of ${r.total} elements still animate under reduced motion`);
+    assert.equal(r.faded, 0, `${page}: content must be present immediately under reduced motion`);
     await ctx.close();
   }
+  if (checked === 0) return; // no page animates its entrance today
 });
