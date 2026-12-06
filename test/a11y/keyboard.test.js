@@ -31,7 +31,7 @@ test('every nav destination and the CTA are reachable by Tab alone', async () =>
     const navHrefs = await tab.evaluate(() =>
       [...document.querySelectorAll('nav a[href]')].map((a) => a.getAttribute('href')));
     // Pages omit their own CTA from the nav, so lets-talk carries 3 (brand,
-    // Agents, Integrations) where the homepage adds Book a demo (Ryan
+    // Agents, Integrations) where the homepage adds Book free consultation (Ryan
     // Scoggins, 2026-12-06). The count is a sanity floor; the real assertion
     // is that whatever IS in the nav can be reached.
     assert.ok(navHrefs.length >= 3, `${page}: expected the nav, saw ${navHrefs.length}`);

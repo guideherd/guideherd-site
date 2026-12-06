@@ -124,6 +124,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
 
 /* Footer — dark values are written inline for test/footer-contrast; .ft maps them to --dim in light. */
 .site-foot a { text-decoration: none; }
+.site-foot .footer-social a:not(:hover):not(:focus-visible) { color: var(--text); } /* icons follow the theme, so they stay visible in light mode */
 
 /* Let's Talk: the conversation, then the form */
 .talk { max-width: 1120px; margin: 0 auto; padding: clamp(56px, 9vw, 112px) 24px clamp(72px, 9vw, 112px); display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: flex-start; }
@@ -170,7 +171,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
     </div>
 
     <form class="talk-card" id="talk-form" novalidate style="display: flex; flex-direction: column; gap: 22px">
-      <h2 style="font-weight: 800; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; margin: 0">Book a sit-down</h2>
+      <h2 style="font-weight: 800; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; margin: 0">Book a free consultation</h2>
       <div class="talk-field">
         <label for="lt-name">Your name</label>
         <input id="lt-name" name="name" type="text" autocomplete="name">
@@ -187,7 +188,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
         <label for="lt-note">What takes up most of your team’s week?</label>
         <textarea id="lt-note" name="note" rows="4"></textarea>
       </div>
-      <button type="submit" class="btn btn-lg">Request a sit-down</button>
+      <button type="submit" class="btn btn-lg">Book free consultation</button>
       <p style="margin: 0; font-size: 13px; color: var(--dim)">Opens your email, pre-written. Nothing is stored here.</p>
     </form>
   </section>
@@ -255,7 +256,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
     e.preventDefault();
     var v = function (id) { return (document.getElementById(id) || {}).value || ''; };
     var body = 'Name: ' + v('lt-name') + '\nFirm: ' + v('lt-org') + '\nReply to: ' + v('lt-email') + '\n\n' + v('lt-note');
-    window.location.href = 'mailto:hello@guideherd.ai?subject=' + encodeURIComponent('Sit-down request: ' + (v('lt-org') || 'law firm'))
+    window.location.href = 'mailto:hello@guideherd.ai?subject=' + encodeURIComponent('Free consultation request: ' + (v('lt-org') || 'law firm'))
       + '&body=' + encodeURIComponent(body);
   });
 })();

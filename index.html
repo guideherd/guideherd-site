@@ -159,6 +159,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
 
 /* Footer — dark values are written inline for test/footer-contrast; .ft maps them to --dim in light. */
 .site-foot a { text-decoration: none; }
+.site-foot .footer-social a:not(:hover):not(:focus-visible) { color: var(--text); } /* icons follow the theme, so they stay visible in light mode */
 </style>
 </head>
 <body>
@@ -172,7 +173,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
     <div data-nav-links id="gh-nav-links">
       <a href="#agents">Agents</a>
       <a href="#legacy">Integrations</a>
-      <a href="/lets-talk" class="nav-demo">Book a demo</a>
+      <a href="/lets-talk" class="nav-demo">Book free consultation</a>
     </div>
   </nav>
 </header>
@@ -183,7 +184,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
     <p style="font-size: clamp(16px, 1.6vw, 19px); font-weight: 600; color: var(--accentText); margin: 0 0 20px">The work between conversations.</p>
     <h1 style="font-weight: 800; font-size: clamp(40px, 6.4vw, 76px); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 24px; text-wrap: balance">You didn’t go to law school to run a back office.</h1>
     <p style="font-size: clamp(18px, 2vw, 22px); color: var(--dim); max-width: 660px; margin: 0 auto 36px; line-height: 1.45">GuideHerd builds custom AI agents for small and mid-sized law firms, shaped around how your firm already works. They take the repetitive work between client conversations off your team’s plate.</p>
-    <a href="/lets-talk" class="btn btn-lg">Book a demo
+    <a href="/lets-talk" class="btn btn-lg">Book free consultation
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
     </a>
   </section>
@@ -402,7 +403,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
           <div style="grid-column: 3 / 7; grid-row: 2 / 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 16px">
             <h2 id="legacy-title" style="font-weight: 800; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px">Keep your software.<br>Add GuideHerd.</h2>
             <p style="font-size: 18px; color: var(--dim); margin: 0 0 24px; max-width: 460px">It works inside the practice-management system, calendars, templates and file server your firm already runs.</p>
-            <a href="/lets-talk" class="btn" style="font-size: 15px; padding: 0 18px; min-height: 44px; border-radius: 10px">See it with your systems</a>
+            <a href="/lets-talk" class="btn" style="font-size: 15px; padding: 0 18px; min-height: 44px; border-radius: 10px">Book free consultation</a>
           </div>
         </div>
       </div>
@@ -488,7 +489,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
     <div style="max-width: 760px; margin: 0 auto; padding: clamp(80px, 10vw, 128px) 24px; text-align: center">
       <h2 style="font-weight: 800; font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance">Let’s talk about where your week goes.</h2>
       <p style="font-size: clamp(17px, 1.8vw, 20px); color: var(--dim); max-width: 600px; margin: 0 auto 32px; line-height: 1.5">A free one-hour sit-down. We’ll come to you, learn how your firm works and see if we’d make good partners. If we’re not the right fit, we’ll tell you.</p>
-      <a href="/lets-talk" class="btn btn-lg">Book a demo
+      <a href="/lets-talk" class="btn btn-lg">Book free consultation
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </a>
       <p style="font-size: 14px; color: var(--dim); margin: 20px 0 0">Or call <a href="tel:+19382009202" aria-label="Call GuideHerd at 938.200.9202" style="color: var(--text)">938.200.9202</a></p>
