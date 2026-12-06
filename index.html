@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GuideHerd — from first call to opened matter</title>
-<meta name="description" content="GuideHerd runs intake, scheduling and matter opening for litigation firms, inside the software you already use.">
+<title>GuideHerd — the work between conversations</title>
+<meta name="description" content="GuideHerd builds custom AI agents for small and mid-sized law firms, shaped around how your firm already works. They take the repetitive work between client conversations off your team’s plate.">
 <link rel="canonical" href="https://guideherd.ai/">
 <meta property="og:site_name" content="GuideHerd">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://guideherd.ai/">
-<meta property="og:title" content="GuideHerd — from first call to opened matter">
-<meta property="og:description" content="GuideHerd runs intake, scheduling and matter opening for litigation firms, inside the software you already use.">
+<meta property="og:title" content="GuideHerd — the work between conversations">
+<meta property="og:description" content="GuideHerd builds custom AI agents for small and mid-sized law firms, shaped around how your firm already works. They take the repetitive work between client conversations off your team’s plate.">
 <meta property="og:image" content="https://guideherd.ai/assets/social-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GuideHerd — from first call to opened matter">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GuideHerd — from first call to opened matter">
-<meta name="twitter:description" content="GuideHerd runs intake, scheduling and matter opening for litigation firms, inside the software you already use.">
+<meta name="twitter:title" content="GuideHerd — the work between conversations">
+<meta name="twitter:description" content="GuideHerd builds custom AI agents for small and mid-sized law firms, shaped around how your firm already works. They take the repetitive work between client conversations off your team’s plate.">
 <meta name="twitter:image" content="https://guideherd.ai/assets/social-card.png">
 <meta name="twitter:image:alt" content="GuideHerd — from first call to opened matter">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -38,7 +38,7 @@
       "legalName": "GuideHerd LLC",
       "url": "https://guideherd.ai",
       "telephone": "+1-938-200-9202",
-      "description": "GuideHerd runs intake, scheduling and matter opening for litigation firms, inside the software you already use.",
+      "description": "GuideHerd builds custom AI agents for small and mid-sized law firms, shaped around how your firm already works. They take the repetitive work between client conversations off your team’s plate.",
       "logo": {
         "@type": "ImageObject",
         "url": "https://guideherd.ai/assets/icons/icon-512.png",
@@ -120,21 +120,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .btn-lg { font-size: 16px; padding: 0 22px; min-height: 48px; border-radius: 10px; }
 
 /* Nav — the site's shared mobile-nav contract (nav[data-nav], [data-nav-toggle], [data-nav-links], .gh-open). */
-.site-head { position: sticky; top: 0; z-index: 60; background: var(--navBg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+/* The blur sits on a pseudo-element: backdrop-filter on .site-head itself would make the header the
+   containing block for the fixed mobile menu, collapsing it to a strip that spills over the page. */
+.site-head { position: sticky; top: 0; z-index: 60; border-bottom: 1px solid var(--line); }
+.site-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navBg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 32px; }
 .wordmark { text-decoration: none; color: var(--text); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
 [data-nav-links] { flex: 1 1 auto; display: flex; align-items: center; gap: 26px; font-size: 15px; }
 [data-nav-links] a { color: var(--dim); text-decoration: none; }
-[data-nav-links] .nav-signin { margin-left: auto; }
-[data-nav-links] a.nav-demo { margin-left: 6px; } /* the design's 32px between Sign in and the button */
+[data-nav-links] a.nav-demo { margin-left: auto; } /* the button sits at the bar's right edge */
 [data-nav-links] a.nav-demo { background: var(--btnBg); color: var(--btnText); font-weight: 600; font-size: 14px; padding: 0 16px; min-height: 40px; border-radius: 8px; display: inline-flex; align-items: center; }
 [data-nav-toggle] { display: none; }
 @media (max-width: 760px) {
   [data-nav-toggle] { margin-left: auto; width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative; z-index: 2; }
-  [data-nav-links] { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility .2s; }
+  [data-nav-links] { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; background: var(--bg); overflow-y: auto; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility .2s; }
   nav.gh-open [data-nav-links] { opacity: 1; visibility: visible; pointer-events: auto; }
   [data-nav-links] a { font-size: 22px; color: var(--text); padding: 8px 0; }
-  [data-nav-links] .nav-signin { margin-left: 0; }
   [data-nav-links] a.nav-demo { margin-left: 0; margin-top: 16px; font-size: 16px; padding: 0 22px; min-height: 48px; border-radius: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { [data-nav-links] { transition: none; } }
@@ -152,13 +153,13 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
 .gh-tile { height: 100%; background: var(--surface); border: 1px solid var(--lineStrong); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; text-align: center; }
 .gh-tile img { width: 40px; height: 40px; object-fit: contain; }
 .gh-tile-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
-.gh-tile-note { font-size: 11px; font-weight: 500; color: var(--dim); }
 .gh-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--lineStrong); border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 600; }
 .gh-chip img { width: 22px; height: 22px; object-fit: contain; }
 @media (max-width: 760px) { .only-wide { display: none; } .only-compact { display: block; } }
 
 /* Footer — dark values are written inline for test/footer-contrast; .ft maps them to --dim in light. */
 .site-foot a { text-decoration: none; }
+.site-foot .footer-social a:not(:hover):not(:focus-visible) { color: var(--text); } /* icons follow the theme, so they stay visible in light mode */
 </style>
 </head>
 <body>
@@ -170,12 +171,9 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
     </button>
     <div data-nav-links id="gh-nav-links">
-      <a href="#product">Product</a>
+      <a href="#agents">Agents</a>
       <a href="#legacy">Integrations</a>
-      <a href="#how">How it works</a>
-      <a href="/trust">Security</a>
-      <a href="https://app.guideherd.ai" class="nav-signin">Sign in</a>
-      <a href="/lets-talk" class="nav-demo">Book a demo</a>
+      <a href="/lets-talk" class="nav-demo">Book free consultation</a>
     </div>
   </nav>
 </header>
@@ -183,11 +181,87 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
 <main>
   <!-- Hero: centered, the only focal point -->
   <section id="top" style="max-width: 900px; margin: 0 auto; padding: clamp(64px, 10vw, 128px) 24px 56px; text-align: center">
-    <h1 style="font-weight: 800; font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 24px">From first call<br>to opened matter</h1>
-    <p style="font-size: clamp(18px, 2vw, 22px); color: var(--dim); max-width: 620px; margin: 0 auto 36px; line-height: 1.45">GuideHerd runs intake, scheduling and matter opening for litigation firms, inside the software you already use.</p>
-    <a href="/lets-talk" class="btn btn-lg">Book a demo
+    <p style="font-size: clamp(16px, 1.6vw, 19px); font-weight: 600; color: var(--accentText); margin: 0 0 20px">The work between conversations.</p>
+    <h1 style="font-weight: 800; font-size: clamp(40px, 6.4vw, 76px); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 24px; text-wrap: balance">You didn’t go to law school to run a back office.</h1>
+    <p style="font-size: clamp(18px, 2vw, 22px); color: var(--dim); max-width: 660px; margin: 0 auto 36px; line-height: 1.45">GuideHerd builds custom AI agents for small and mid-sized law firms, shaped around how your firm already works. They take the repetitive work between client conversations off your team’s plate.</p>
+    <a href="/lets-talk" class="btn btn-lg">Book free consultation
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
     </a>
+  </section>
+
+  <!-- Agents: one agent, or the whole workflow -->
+  <section id="agents" aria-labelledby="agents-title" style="max-width: 1120px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) 24px; border-top: 1px solid var(--line)">
+    <div style="text-align: center; max-width: 760px; margin: 0 auto 56px">
+      <h2 id="agents-title" style="font-weight: 800; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px; text-wrap: balance">One agent, or your whole workflow</h2>
+      <p style="font-size: 19px; color: var(--dim); margin: 0">Every firm’s back office is different, so every agent we build is custom. Start with the one job that costs your team the most time, and add more when you’re ready.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+        <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 28px">
+          <span style="width: 40px; height: 40px; border-radius: 10px; background: var(--okBg); color: var(--accentText); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM6 6h12v15H6zM9 12h6M9 16h4"></path></svg>
+          </span>
+          <div>
+            <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 10px">Intake</h3>
+            <p style="margin: 0; color: var(--dim)">Collects a new client’s details and documents online, and checks them before your staff open the file.</p>
+          </div>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 28px">
+          <span style="width: 40px; height: 40px; border-radius: 10px; background: var(--okBg); color: var(--accentText); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"></path></svg>
+          </span>
+          <div>
+            <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 10px">Scheduling</h3>
+            <p style="margin: 0; color: var(--dim)">Finds a real time on the right attorney’s calendar and books the consultation.</p>
+          </div>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 28px">
+          <span style="width: 40px; height: 40px; border-radius: 10px; background: var(--okBg); color: var(--accentText); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 14h4M14 14h2"></path></svg>
+          </span>
+          <div>
+            <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 10px">Billing and finance</h3>
+            <p style="margin: 0; color: var(--dim)">Matches receipts to transactions, flags what’s missing and drafts the follow-ups.</p>
+          </div>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 28px">
+          <span style="width: 40px; height: 40px; border-radius: 10px; background: var(--okBg); color: var(--accentText); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"></path></svg>
+          </span>
+          <div>
+            <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 10px">Drafting</h3>
+            <p style="margin: 0; color: var(--dim)">Turns your own Word templates and the case file into first drafts marked for attorney review.</p>
+          </div>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 28px">
+          <span style="width: 40px; height: 40px; border-radius: 10px; background: var(--okBg); color: var(--accentText); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"></path></svg>
+          </span>
+          <div>
+            <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 10px">Client updates</h3>
+            <p style="margin: 0; color: var(--dim)">Drafts status updates as the matter moves, so clients stop calling to ask.</p>
+          </div>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 28px">
+          <span style="width: 40px; height: 40px; border-radius: 10px; background: var(--okBg); color: var(--accentText); display: inline-flex; align-items: center; justify-content: center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h4l2-5 2 10 2-5h4"></path></svg>
+          </span>
+          <div>
+            <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 10px">Your workflow</h3>
+            <p style="margin: 0; color: var(--dim)">The job that costs your team the most time. We map it with you and build the agent around it.</p>
+          </div>
+        </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; margin-top: 56px; background: var(--band); border: 1px solid var(--line); border-radius: 16px; padding: clamp(28px, 4vw, 48px)">
+      <div style="flex: 1 1 340px; min-width: 0">
+        <h3 style="font-weight: 800; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px">We run our own back office on them</h3>
+        <p style="margin: 0; font-size: 17px; color: var(--dim)">GuideHerd’s own finance and marketing work runs on these agents today. Every agent we build for a firm works the same way.</p>
+      </div>
+      <ul style="flex: 1 1 380px; min-width: 0; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px">
+        <li style="display: flex; gap: 12px"><span style="color: var(--accentText); font-weight: 700" aria-hidden="true">✓</span><span><strong>Follows the steps you approve.</strong> <span style="color: var(--dim)">Each agent works from a written playbook your firm signs off. It never improvises the next step.</span></span></li>
+        <li style="display: flex; gap: 12px"><span style="color: var(--accentText); font-weight: 700" aria-hidden="true">✓</span><span><strong>Shows its work.</strong> <span style="color: var(--dim)">Every step is recorded, so you can see what it did and why.</span></span></li>
+        <li style="display: flex; gap: 12px"><span style="color: var(--accentText); font-weight: 700" aria-hidden="true">✓</span><span><strong>Waits for your OK.</strong> <span style="color: var(--dim)">Nothing is sent or filed until a person approves the exact content, and agents never move money.</span></span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- Product showcase -->
@@ -316,8 +390,8 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
       <div class="only-wide">
         <div class="field">
           <div class="gh-tile" style="grid-column: 2; grid-row: 1"><img class="only-dark" src="/images/integrations/clio-dark.png" width="40" height="40" alt=""><img class="only-light" src="/images/integrations/clio-light.png" width="40" height="40" alt=""><span class="gh-tile-name">Clio</span></div>
-          <div class="gh-tile" style="grid-column: 4; grid-row: 1"><img class="only-dark" src="/images/integrations/filevine-dark.png" width="40" height="40" alt=""><img class="only-light" src="/images/integrations/filevine-light.png" width="40" height="40" alt=""><span class="gh-tile-name">Filevine<br><span class="gh-tile-note">coming soon</span></span></div>
-          <div class="gh-tile" style="grid-column: 7; grid-row: 1"><img src="/images/integrations/orion.png" width="40" height="40" alt=""><span class="gh-tile-name">Orion<br><span class="gh-tile-note">client lookup</span></span></div>
+          <div class="gh-tile" style="grid-column: 4; grid-row: 1"><img class="only-dark" src="/images/integrations/filevine-dark.png" width="40" height="40" alt=""><img class="only-light" src="/images/integrations/filevine-light.png" width="40" height="40" alt=""><span class="gh-tile-name">Filevine</span></div>
+          <div class="gh-tile" style="grid-column: 7; grid-row: 1"><img src="/images/integrations/orion.png" width="40" height="40" alt=""><span class="gh-tile-name">Orion</span></div>
           <div class="gh-tile" style="grid-column: 1; grid-row: 2"><img src="/images/integrations/outlook.svg" width="40" height="40" alt=""><span class="gh-tile-name">Outlook &amp; Exchange Online</span></div>
           <div class="gh-tile" style="grid-column: 8; grid-row: 2"><img src="/images/integrations/word.svg" width="40" height="40" alt=""><span class="gh-tile-name">Word templates</span></div>
           <div class="gh-tile" style="grid-column: 2; grid-row: 3"><img src="/images/integrations/microsoft.svg" width="40" height="40" alt=""><span class="gh-tile-name">Microsoft 365</span></div>
@@ -329,7 +403,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
           <div style="grid-column: 3 / 7; grid-row: 2 / 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 16px">
             <h2 id="legacy-title" style="font-weight: 800; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px">Keep your software.<br>Add GuideHerd.</h2>
             <p style="font-size: 18px; color: var(--dim); margin: 0 0 24px; max-width: 460px">It works inside the practice-management system, calendars, templates and file server your firm already runs.</p>
-            <a href="/lets-talk" class="btn" style="font-size: 15px; padding: 0 18px; min-height: 44px; border-radius: 10px">See it with your systems</a>
+            <a href="/lets-talk" class="btn" style="font-size: 15px; padding: 0 18px; min-height: 44px; border-radius: 10px">Book free consultation</a>
           </div>
         </div>
       </div>
@@ -340,8 +414,8 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
         <p style="font-size: 17px; color: var(--dim); margin: 0 0 28px">It works inside the practice-management system, calendars, templates and file server your firm already runs.</p>
         <ul aria-label="Systems GuideHerd works with" style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
           <li class="gh-chip"><img class="only-dark" src="/images/integrations/clio-dark.png" width="22" height="22" alt=""><img class="only-light" src="/images/integrations/clio-light.png" width="22" height="22" alt="">Clio</li>
-          <li class="gh-chip"><img class="only-dark" src="/images/integrations/filevine-dark.png" width="22" height="22" alt=""><img class="only-light" src="/images/integrations/filevine-light.png" width="22" height="22" alt="">Filevine · coming soon</li>
-          <li class="gh-chip"><img src="/images/integrations/orion.png" width="22" height="22" alt="">Orion · client lookup</li>
+          <li class="gh-chip"><img class="only-dark" src="/images/integrations/filevine-dark.png" width="22" height="22" alt=""><img class="only-light" src="/images/integrations/filevine-light.png" width="22" height="22" alt="">Filevine</li>
+          <li class="gh-chip"><img src="/images/integrations/orion.png" width="22" height="22" alt="">Orion</li>
           <li class="gh-chip"><img src="/images/integrations/outlook.svg" width="22" height="22" alt="">Outlook &amp; Exchange Online</li>
           <li class="gh-chip"><img src="/images/integrations/word.svg" width="22" height="22" alt="">Word templates</li>
           <li class="gh-chip"><img src="/images/integrations/microsoft.svg" width="22" height="22" alt="">Microsoft 365</li>
@@ -410,53 +484,12 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
     </div>
   </section>
 
-  <!-- How a new case comes in -->
-  <section id="how" style="max-width: 1120px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) 24px; border-top: 1px solid var(--line)">
-    <div style="text-align: center; max-width: 720px; margin: 0 auto 56px">
-      <h2 style="font-weight: 800; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px">How a new case comes in</h2>
-      <p style="font-size: 19px; color: var(--dim); margin: 0">From the first ring to an opened matter, with a person in charge at every step.</p>
-    </div>
-    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-      <li style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; justify-content: space-between; align-items: center">
-          <span style="width: 36px; height: 36px; border-radius: 10px; background: var(--okBg); color: var(--accentText); font-weight: 800; display: inline-flex; align-items: center; justify-content: center">1</span>
-          <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--lineStrong); color: var(--dim)">Reception Guide</span>
-        </div>
-        <h3 style="font-size: 21px; font-weight: 700; margin: 0">The call is answered</h3>
-        <p style="margin: 0; color: var(--dim)" data-copy="reception">Your receptionist answers. GuideHerd's reception console helps them note who's calling and why, start the client's intake while they're on the line, and pass the call to scheduling with those details filled in.</p>
-      </li>
-      <li style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; justify-content: space-between; align-items: center">
-          <span style="width: 36px; height: 36px; border-radius: 10px; background: var(--okBg); color: var(--accentText); font-weight: 800; display: inline-flex; align-items: center; justify-content: center">2</span>
-          <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--lineStrong); color: var(--dim)">Scheduling Guide</span>
-        </div>
-        <h3 style="font-size: 21px; font-weight: 700; margin: 0">Booked before they hang up</h3>
-        <p style="margin: 0; color: var(--dim)">Scheduling picks up with the caller's details already filled in. It offers real times from the right attorney's calendar and books the consultation, so the caller leaves with a confirmed appointment.</p>
-      </li>
-      <li style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; justify-content: space-between; align-items: center">
-          <span style="width: 36px; height: 36px; border-radius: 10px; background: var(--okBg); color: var(--accentText); font-weight: 800; display: inline-flex; align-items: center; justify-content: center">3</span>
-          <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--lineStrong); color: var(--dim)">Intake Guide</span>
-        </div>
-        <h3 style="font-size: 21px; font-weight: 700; margin: 0">The client does the intake</h3>
-        <p style="margin: 0; color: var(--dim)">Before the meeting, the client fills in the intake on their phone and uploads files and photos.</p>
-      </li>
-      <li style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; justify-content: space-between; align-items: center">
-          <span style="width: 36px; height: 36px; border-radius: 10px; background: var(--okBg); color: var(--accentText); font-weight: 800; display: inline-flex; align-items: center; justify-content: center">4</span>
-          <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--okBg); color: var(--accentText)">Your staff approve</span>
-        </div>
-        <h3 style="font-size: 21px; font-weight: 700; margin: 0">The matter opens</h3>
-        <p style="margin: 0; color: var(--dim)">Staff review and approve. The matter is set up in your practice-management system, or staged for your staff to enter, and the documents are filed to your file server or Google Drive.</p>
-      </li>
-    </ol>
-  </section>
-
   <!-- Closing call to action -->
   <section id="demo" style="background: var(--band); border-top: 1px solid var(--line)">
     <div style="max-width: 760px; margin: 0 auto; padding: clamp(80px, 10vw, 128px) 24px; text-align: center">
-      <h2 style="font-weight: 800; font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 20px">See it on your own systems</h2>
-      <a href="/lets-talk" class="btn btn-lg">Book a demo
+      <h2 style="font-weight: 800; font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance">Let’s talk about where your week goes.</h2>
+      <p style="font-size: clamp(17px, 1.8vw, 20px); color: var(--dim); max-width: 600px; margin: 0 auto 32px; line-height: 1.5">A free one-hour sit-down. We’ll come to you, learn how your firm works and see if we’d make good partners. If we’re not the right fit, we’ll tell you.</p>
+      <a href="/lets-talk" class="btn btn-lg">Book free consultation
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </a>
       <p style="font-size: 14px; color: var(--dim); margin: 20px 0 0">Or call <a href="tel:+19382009202" aria-label="Call GuideHerd at 938.200.9202" style="color: var(--text)">938.200.9202</a></p>
@@ -466,7 +499,7 @@ nav[data-nav] { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px
 
 <footer class="site-foot" style="border-top: 1px solid var(--line)">
   <div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px">
-    <span style="font-weight: 700; color: var(--text); font-size: 17px">GuideHerd</span>
+    <span><span style="font-weight: 700; color: var(--text); font-size: 17px">GuideHerd</span> <span class="ft" style="color: rgba(233,228,216,.74)">· Built in Alabama</span></span>
     <div style="display: flex; flex-wrap: wrap; gap: 24px">
       <a href="/trust" class="ft" style="color: rgba(233,228,216,.74)">Trust</a>
       <a href="/privacy" class="ft" style="color: rgba(233,228,216,.74)">Privacy</a>

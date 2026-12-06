@@ -27,11 +27,6 @@ const SITE = 'https://guideherd.ai';
 // The routes the sitemap claims, and the file each is served from.
 const INDEXABLE = {
   '/': 'index.html',
-  '/platform': 'platform.html',
-  '/solutions': 'solutions.html',
-  '/how-it-works': 'how-it-works.html',
-  '/resources': 'resources.html',
-  '/company': 'company.html',
   '/lets-talk': 'lets-talk.html',
   '/privacy': 'privacy.html',
   '/terms': 'terms.html',
@@ -119,10 +114,11 @@ test('every shipped marketing page is either in the sitemap or deliberately excl
     .flatMap((m) => m[1].split(/[\s\\]+/))
     .filter((f) => f.endsWith('.html'));
   // Floor updated when the four superseded pages retired (#352), and again
-  // when /academy retired (2026-08-27, owner decision DJ): the current
-  // shipped set is 11 root pages; the floor exists so the parse above
+  // when /academy retired (2026-08-27, owner decision DJ), and again when the
+  // five pre-remodel pages retired (2026-12-05, owner request): the current
+  // shipped set is 6 root pages; the floor exists so the parse above
   // failing silently can never read as an empty-but-passing check.
-  assert.ok(copied.length >= 11, 'expected the allowlist to name the marketing pages, saw ' + copied.length);
+  assert.ok(copied.length >= 6, 'expected the allowlist to name the marketing pages, saw ' + copied.length);
 
   const inSitemap = new Set(Object.values(INDEXABLE));
   const excluded = new Set(NEVER);

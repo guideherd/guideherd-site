@@ -21,11 +21,6 @@ const IMAGE = SITE + '/assets/social-card.png';
 // file -> the clean URL that is authoritative for it.
 const ROUTES = {
   'index.html': '/',
-  'platform.html': '/platform',
-  'solutions.html': '/solutions',
-  'how-it-works.html': '/how-it-works',
-  'resources.html': '/resources',
-  'company.html': '/company',
   'lets-talk.html': '/lets-talk',
   'privacy.html': '/privacy',
   'terms.html': '/terms',

@@ -8,12 +8,18 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const page = (n) => fs.readFileSync(path.join(__dirname, '..', n), 'utf8');
-// The integrations page is where products are named (editorial pass): the
-// homepage speaks in capabilities, /platform names each product and where it
-// stands. These pins follow the CLAIM, not the page it used to live on, and
-// two of them are now stronger than before because they apply site-wide
-// rather than to index.html alone.
-const INTEGRATIONS_PAGE = 'platform.html';
+// Where products are named. The pre-remodel /platform page carried the
+// integration list until the old pages were retired (2026-12-05, owner
+// request); the homepage's integrations section (#legacy, #904) is now the
+// one public place each product is named and labelled with where it stands.
+// These pins follow the CLAIM, not the page it used to live on.
+const INTEGRATIONS_PAGE = 'index.html';
+const integrationsSection = () => {
+  const html = page(INTEGRATIONS_PAGE);
+  const at = html.indexOf('id="legacy"');
+  assert.ok(at > -1, INTEGRATIONS_PAGE + ' still carries the integrations section');
+  return html.slice(at, html.indexOf('</section>', at));
+};
 // Every shipped page, DISCOVERED rather than listed (#352): a hard-coded
 // list silently misses the next page added, and these are refusals that
 // must bind every public surface. Root *.html is exactly the shipped page
@@ -22,9 +28,9 @@ const ALL_PUBLIC = [...fs.readdirSync(path.join(__dirname, '..'))
   .filter((f) => f.endsWith('.html')), 'status/index.html'];
 
 test('the scheduling claims name both validated calendar providers', () => {
-  const integrations = page(INTEGRATIONS_PAGE);
-  assert.match(integrations, /Google calendars|Google Calendar/, 'the integrations page names Google Calendar');
-  assert.match(integrations, /Microsoft 365/, 'the integrations page names Microsoft 365');
+  const integrations = integrationsSection();
+  assert.match(integrations, /Google Calendar/, 'the integrations section names Google Calendar');
+  assert.match(integrations, /Microsoft 365/, 'the integrations section names Microsoft 365');
   // The services.html/approach.html asserts retired with those pages
   // (#352, owner removal decision): the risk they guarded — a
   // Microsoft-only calendar claim ON THOSE PAGES — cannot recur on pages
@@ -46,11 +52,11 @@ test('no public page names the Microsoft calendar without naming Google’s', ()
 });
 
 test('SSO and calendar remain distinct claims', () => {
-  const integrations = page(INTEGRATIONS_PAGE);
-  // Sign-in claim (Workspace SSO) and the calendar claim both present,
-  // so one being edited can never silently stand in for the other.
-  assert.match(integrations, /Google Workspace, or a firm-issued account/);
-  assert.match(integrations, /Google Calendar integration/);
+  const integrations = integrationsSection();
+  // Sign-in (Google sign-in) and calendar (Google Calendar) are separate
+  // tiles, so one being edited can never silently stand in for the other.
+  assert.match(integrations, />Google sign-in</);
+  assert.match(integrations, />Google Calendar</);
 });
 // The Clio dialect is validated at rung 3 against the Clio TRIAL tenant.
 // Rungs 4-5 (pilot-firm live validation) are still open, so no page may
@@ -60,7 +66,7 @@ test('the Clio claim stays inside the evidence', () => {
     assert.doesNotMatch(page(name), /real firm|in production at a firm/i,
       name + ' must not claim Clio ran against a customer firm’s own account');
   }
-  assert.match(page(INTEGRATIONS_PAGE), /validated end to end against a Clio tenant/);
+  assert.match(integrationsSection(), />Clio</, 'Clio stays named where integrations are listed');
 });
 // Entra ID sign-in is implemented but dark and never validated against a
 // real tenant; the customer reference guide lists it as not available.
@@ -71,8 +77,8 @@ test('Microsoft is not offered as a staff sign-in method', () => {
     assert.doesNotMatch(page(name), /sign in with Microsoft or Google|Microsoft or Google Workspace/i,
       name + ' must not list Microsoft among the available sign-in methods');
   }
-  assert.match(page(INTEGRATIONS_PAGE), /Microsoft 365 calendar integration/,
-    'the Microsoft 365 calendar claim is separate and must survive');
+  assert.match(integrationsSection(), />Microsoft 365</,
+    'the Microsoft 365 claim is separate and must survive');
 });
 
 // ── GitLab #303: the picture must not claim what the copy retracted ──────
@@ -134,10 +140,10 @@ test('the screenshot generator mocks a production-equivalent provider set', () =
 // (#95, closed 2026-07-28) reached through entirely different credentials.
 // Correcting the AUTHENTICATION claim must never be done by deleting it.
 test('correcting Microsoft sign-in never removes the Microsoft 365 calendar claim', () => {
-  assert.match(page(INTEGRATIONS_PAGE), /Microsoft 365 calendar integration/,
-    'the calendar claim is separate from the sign-in claim and must survive');
-  assert.match(page(INTEGRATIONS_PAGE), /Microsoft 365/,
-    'the Microsoft 365 integration card must survive');
+  assert.match(integrationsSection(), />Microsoft 365</,
+    'the Microsoft 365 integration tile must survive');
+  assert.match(integrationsSection(), />Outlook &amp; Exchange Online</,
+    'the Outlook calendar/mail tile is separate from the sign-in claim and must survive');
 });
 
 // ── GitLab #317: product imagery must depict the CURRENT product ─────────
@@ -209,102 +215,41 @@ test('no public page uses certification vocabulary (#332)', () => {
 // longer publishes the ops capture, so a slice of index.html around it would be empty and the
 // pin would fail (or, worse, pass on nothing — the failure the entry-capture pin above
 // documents). The guarantee now follows the capture to every page that publishes it.
+// 2026-12-05: /platform, the last page publishing the capture, was retired with
+// the other pre-remodel pages. Like the entry-capture pin above, the guarantee
+// now binds wherever the capture is published, and returns with it.
 test('the ops screenshot’s alt text describes the current Overview, not the retired handoffs card', () => {
-  let published = 0;
   for (const name of ALL_PUBLIC) {
     const html = page(name);
     const at = html.indexOf('/images/ops-overview-dark.png');
     if (at === -1) continue;
-    published += 1;
     const alt = html.slice(at, at + 800);
     assert.doesNotMatch(alt, /handoffs as counts/,
       name + ': the "Today’s handoffs" card was removed (product #314) — the KPI strip owns the numbers');
   }
-  assert.ok(published >= 1, 'the ops capture is published somewhere (/platform), so this pin binds');
 });
 
 // ── GitLab #372: the shipped-history claims stay inside their evidence ───
 //
-// The release chronology on /resources introduced the site's first public
-// voice claim. Its basis is one production validation (2026-07-28): a live
-// call became a confirmed Microsoft 365 booking with confirmations and a
-// durable intake record. The claim is therefore a DATED EVENT on the
-// release log — it may not migrate into general positioning copy, and it
-// may not shed the grounding that keeps it literal.
-test('the voice claim lives only in the dated release entry, and keeps its grounding', () => {
-  const r = page('resources.html');
-  assert.match(r, /AI voice reception/, '/resources carries the voice entry');
-  assert.match(r, /Microsoft 365 calendar/, 'the voice entry names the validated calendar path');
-  assert.match(r, /production deployment/, 'the voice entry stays anchored to the production event');
+// The /resources release log carried the site's only voice claim, as a
+// DATED EVENT grounded in one production validation (2026-07-28), and the
+// rule was that it could not migrate into positioning copy. /resources was
+// retired with the pre-remodel pages (2026-12-05), so the one sanctioned
+// exception is gone and the refusal now binds every page with no exception.
+// Re-publishing a voice claim is a deliberate edit here, with its evidence.
+test('no public page makes a voice capability claim (#372)', () => {
   for (const name of ALL_PUBLIC) {
-    if (name === 'resources.html') continue;
     assert.doesNotMatch(page(name), /AI voice|voice reception|voice AI|automated (voice|phone)/i,
-      name + ' must not make a voice capability claim — the only supported claim is the dated entry on /resources (#372)');
+      name + ' must not make a voice capability claim — its only grounding was the retired dated release entry (#372)');
   }
 });
 
-// The guided-onboarding entry was validated against a SYNTHETIC second
-// tenant. That qualifier is the difference between the claim and an
-// adoption claim no evidence supports; an edit may not silently drop it.
-test('the onboarding entry keeps its synthetic-tenant qualifier', () => {
-  assert.match(page('resources.html'), /synthetic second tenant/,
-    'the guided-onboarding entry must say its validation used a synthetic tenant (#372)');
-});
-
-// Every release-note row carries a month-year date, and the chronology
-// cannot silently shrink: a "history" whose rows can vanish or lose their
-// dates stops being a record.
-test('every release-note row is dated, and the chronology holds its floor', () => {
-  const r = page('resources.html');
-  const rows = r.split('Release note').length - 1;
-  assert.ok(rows >= 14, 'the release log holds at least its 2026-09 row count (' + rows + ')');
-  const dates = (r.match(/>(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d</g) || []).length;
-  assert.ok(dates >= rows, 'every Release note row must carry a Mon YYYY date (' + dates + '/' + rows + ')');
-});
-
-// ── The 2026-09 entries: three new claims, three pins ────────────────────
-//
-// One helper for all three. A release row is a self-contained block, so a
-// pin that reads the WHOLE page would pass on a sentence borrowed from a
-// neighbouring row. These slice the row and assert inside it.
-const releaseRow = (title) => {
-  const r = page('resources.html');
-  const at = r.indexOf(title);
-  assert.ok(at > -1, 'the release log no longer carries the entry: ' + title);
-  return r.slice(at, at + 900);
-};
-
-// Gmail delivery was live-validated 2026-08-09 with exactly ONE notification
-// type — a consultation summary, verified in the recipient's mailbox. Two
-// ways that claim could quietly grow: into "every kind of message", and into
-// "your firm's own address sends it". Neither is true on this path — the
-// sender is the deployment's delegated Workspace mailbox, and per-firm
-// branding is subject/body copy only (ADR-0011). The site's EXISTING "from
-// your own mailbox" copy describes the Microsoft Graph path and is backed
-// (#317 audit, 2026-08-10); it is not touched here, which is exactly why
-// this pin reads the Gmail row rather than the page.
-test('the Gmail entry stays a delivery route, and keeps the one type it proved', () => {
-  const row = releaseRow('Client email delivered through Gmail');
-  assert.match(row, /per-firm choice/,
-    'the Gmail entry must say the provider is chosen per firm — Gmail is not how GuideHerd sends');
-  assert.match(row, /consultation summary/,
-    'the Gmail entry must name the one notification type the 2026-08-09 run exercised; without it '
-    + 'the row promises every kind of message, which the conformance suite alone cannot support');
-  assert.doesNotMatch(row, /own mailbox|your own (Gmail|Workspace|Google)/i,
-    'the Gmail path sends from the deployment\u2019s delegated Workspace mailbox, not the '
-    + 'firm\u2019s own address — that claim belongs to the Graph path, not this row');
-});
-
-// Google Drive storage was live-validated 2026-08-09: one owner-executed
-// upload landing in a Shared Drive the firm controls. The workload holds the
-// Drive scope alone and reads nothing else in Workspace, so the row must
-// keep the drive the firm's, and no public page may grow the claim into
-// general Workspace access.
-test('the Google Drive entry keeps the drive the firm\u2019s, and claims no wider Workspace access', () => {
-  const row = releaseRow('Documents land in the firm');
-  assert.match(row, /shared Google Drive the firm controls/,
-    'the Drive entry must say the drive belongs to the firm — a Shared Drive it controls is the '
-    + 'whole point of the claim, and the boundary the access actually has');
+// The release-log rows (onboarding, Gmail, Google Drive, leaving) retired
+// with /resources; their row-specific pins went with them. The site-wide
+// refusals they carried still bind every page that ships: no wider Google
+// Workspace access than calendar, gmail.send and one approved Drive folder,
+// and no total-erasure promise.
+test('no public page claims Google Workspace access GuideHerd does not have', () => {
   for (const name of ALL_PUBLIC) {
     assert.doesNotMatch(page(name),
       /Google Docs|Google Sheets|Google Meet|reads? (your|the firm\u2019s|the firm's) (Drive|inbox|mail)/i,
@@ -313,18 +258,7 @@ test('the Google Drive entry keeps the drive the firm\u2019s, and claims no wide
   }
 });
 
-// The leaving entry (GitLab #496, 2026-09-13) rests on a synthetic firm
-// driven through all eight transitions on staging, plus the same-day
-// production deployment. No real firm has been offboarded, and the deletion
-// NAMES a remainder it cannot erase — so both the qualifier and the absence
-// of an absolute erasure promise are load-bearing.
-test('the leaving entry keeps its synthetic qualifier, and promises no total erasure', () => {
-  const row = releaseRow('A firm can leave, and take its data with it');
-  assert.match(row, /against a synthetic firm/,
-    'the leaving entry must say its validation used a synthetic firm — dropping that turns a '
-    + 'proven path into a customer exit that has never happened (#496)');
-  assert.match(row, /what was removed and what was not/,
-    'the deletion records a remainder it cannot erase; the entry must keep saying so');
+test('no public page promises a total erasure', () => {
   for (const name of ALL_PUBLIC) {
     assert.doesNotMatch(page(name),
       /erases everything|completely (erased|deleted|removed)|nothing is retained|every trace/i,
@@ -333,79 +267,10 @@ test('the leaving entry keeps its synthetic qualifier, and promises no total era
   }
 });
 
-// ── The status surface catches up with the two Google workloads ──────────
-//
-// /platform is the authoritative CURRENT integration status (#357); the
-// release log is the dated history. Gmail delivery and Google Drive storage
-// were both live-validated 2026-08-09 and had rows on one surface and not
-// the other. These pins keep them named, keep each claim the size of its
-// evidence, and keep the two surfaces from collapsing into one.
-const statusRow = (name) => {
-  const html = page(INTEGRATIONS_PAGE);
-  const at = html.indexOf('>' + name + '<');
-  assert.ok(at > -1, INTEGRATIONS_PAGE + ' no longer names the integration: ' + name);
-  const end = html.indexOf('</div>', at);
-  return html.slice(at, end);            // this row only — never the next one
-};
-
-test('the status surface names the Gmail and Google Drive workloads', () => {
-  for (const name of ['Gmail notification delivery', 'Google Drive document storage']) {
-    assert.match(page(INTEGRATIONS_PAGE), new RegExp(name),
-      INTEGRATIONS_PAGE + ' must name ' + name + ': it is live-validated and firm-selectable, '
-      + 'and a status surface that omits a shipped integration sends a reader to find it during '
-      + 'onboarding — the exact thing this section promises not to do');
-  }
-});
-
-// ONE notification type was exercised live on 2026-08-09: a consultation
-// summary, verified in the recipient's mailbox. The ICS lifecycle path and
-// the revoked-delegation shapes rest on the conformance suite, so the row
-// may not grow into "every message". And the sender is the delegated mailbox
-// of the connected Workspace, NOT each firm's own address — the page's
-// separate "sending from your own mailbox" line describes the Microsoft
-// Graph path (#317 audit, backed) and is untouched; this pin keeps the two
-// from merging inside the Gmail row.
-test('the Gmail status row stays the size of the run that proved it', () => {
-  const row = statusRow('Gmail notification delivery');
-  assert.match(row, /consultation summaries/,
-    'the Gmail row must name the notification type that was validated — without it the row '
-    + 'claims every kind of client email, which one live delivery cannot support');
-  assert.match(row, /chooses Gmail or Microsoft 365/,
-    'the row must say the provider is a per-firm choice; Gmail is one delivery route, not how '
-    + 'GuideHerd sends');
-  assert.doesNotMatch(row, /\b(all|every|any)\b/i,
-    'a totalizing word in the Gmail row turns one validated notification type into the whole '
-    + 'notification surface');
-  assert.doesNotMatch(row, /own mailbox|your mailbox|firm.s mailbox/i,
-    'the Gmail path sends from the connected Workspace\u2019s delegated mailbox — no evidence '
-    + 'shows a firm\u2019s own domain delegating, so that claim belongs to the Graph path alone');
-});
-
-// Effective Drive access is bounded by shared-drive membership plus the
-// configured root folder, and GuideHerd deletes its own copy once placement
-// verifies. Both bounds are the claim, not decoration.
-test('the Google Drive status row keeps the drive the firm\u2019s and the folder named', () => {
-  const row = statusRow('Google Drive document storage');
-  assert.match(row, /shared drive your firm controls/,
-    'the Drive row must keep the drive the firm\u2019s — membership of a drive it owns is the '
-    + 'real access boundary, not the scope string');
-  assert.match(row, /under a folder you name/,
-    'and the configured root folder is the other half of that boundary');
-  assert.match(row, /keeps a reference, not the file/,
-    'GuideHerd deletes its own copy after verified placement; the row must keep saying where '
-    + 'the document actually lives');
-});
-
-// The two surfaces answer different questions: /resources says WHEN a
-// capability became real, /platform says WHERE it stands now. A date
-// creeping into the status section is the first step to maintaining the
-// history in two places and letting them drift (#357).
-test('the status surface says where things stand, not when they got there', () => {
-  const html = page(INTEGRATIONS_PAGE);
-  const at = html.indexOf('id="supported-integrations"');
-  assert.ok(at > -1, '/platform still carries the supported-integrations section');
-  const section = html.slice(at, html.indexOf('</section>', at));
-  assert.doesNotMatch(section, /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d/,
-    'the integration status surface must not carry dated entries — chronology lives on '
-    + '/resources, and duplicating it here creates the second, drifting source #357 refuses');
+// The integration status surface says WHERE each integration stands, never
+// WHEN it got there: dates there are the first step to a second, drifting
+// history (#357). The surface is now the homepage's integrations section.
+test('the integration status surface says where things stand, not when they got there', () => {
+  assert.doesNotMatch(integrationsSection(), /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* 20\d\d/,
+    'the integration status surface must not carry dated entries (#357)');
 });

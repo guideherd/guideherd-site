@@ -7,9 +7,9 @@
 // public may be copied from it; anything derived must be rewritten for an
 // evaluation audience and checked against the implementation.
 //
-// So the public surface is three things and no more: a trust page, the
-// EXISTING /platform integrations section (authoritative — not duplicated),
-// and /resources as the release log.
+// So the public surface is a trust page and the homepage's integrations
+// section (authoritative — not duplicated). /platform and the /resources
+// release log retired with the other pre-remodel pages (2026-12-05).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -76,37 +76,37 @@ test('no public page reproduces the private customer documentation', () => {
 
 test('integration status has ONE public home, not a second system', () => {
   // The owner asked explicitly for no redundant integration documentation.
-  // /platform stays authoritative; the trust page points at it.
-  assert.match(read('platform.html'), /Supported integrations/,
-    '/platform remains the authoritative integration-status source');
+  // Since the pre-remodel pages retired (2026-12-05) the homepage's
+  // integrations section is authoritative; the trust page points at it.
+  assert.match(read('index.html'), /id="legacy"/,
+    'the homepage integrations section remains the authoritative integration-status source');
   assert.match(TRUST_TEXT, /every integration named/i,
-    'the trust page must point at /platform rather than restate its content');
+    'the trust page must point at the integrations section rather than restate its content');
   assert.ok(!/Microsoft 365 calendar|Clio/.test(TRUST_TEXT),
     'the trust page must not restate integration status — that would create the second, '
     + 'drifting source #357 explicitly refuses');
 });
 
-test('/resources is the release log and promises no cadence', () => {
-  const r = text('resources.html');
-  assert.match(r, /We publish a note when something meaningful ships/,
-    '/resources must describe how releases are published');
-  assert.match(r, /not on a schedule/,
-    'owner decision: publish meaningful releases rather than commit to a fixed cadence — a '
-    + 'promised cadence becomes a claim the moment it is missed');
-  for (const bad of [/every (week|month|quarter)/i, /weekly|monthly|quarterly/i]) {
-    assert.doesNotMatch(r, bad, '/resources must not promise a publishing interval');
+test('no public page promises a publishing cadence', () => {
+  // Owner decision: publish meaningful releases rather than commit to a fixed
+  // cadence. /resources (the release log) retired 2026-12-05; the refusal
+  // still binds every page, since a promised cadence becomes a claim the
+  // moment it is missed.
+  for (const name of ['index.html', 'lets-talk.html', 'privacy.html', 'terms.html', 'trust.html']) {
+    for (const bad of [/publish\w* (a note )?every (week|month|quarter)/i, /(weekly|monthly|quarterly) (release|update)s?/i]) {
+      assert.doesNotMatch(text(name), bad, name + ' must not promise a publishing interval');
+    }
   }
 });
 
 test('the evaluation surfaces reach each other', () => {
   // A reseller must be able to get from any page to the trust surface, and
   // from the trust surface to everything else, without a sales conversation.
-  const PAGES = ['index.html', 'platform.html', 'privacy.html', 'terms.html', 'trust.html',
-    'resources.html', 'company.html', 'status/index.html'];
+  const PAGES = ['index.html', 'lets-talk.html', 'privacy.html', 'terms.html', 'trust.html', 'status/index.html'];
   for (const name of PAGES) {
     assert.match(read(name), /href="\/trust"/, name + ' has no route to the trust page');
   }
-  for (const dest of ['/platform', '/privacy', '/terms', '/status/']) {
+  for (const dest of ['/#legacy', '/privacy', '/terms', '/status/']) {
     assert.ok(TRUST.includes('href="' + dest + '"'),
       'the trust page must link ' + dest + ' — it is the entry point for an evaluation');
   }
