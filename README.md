@@ -19,7 +19,8 @@ The homepage (`index.html`, the #904 remodel), `lets-talk.html`, the
 `trust`, `privacy` and `terms` pages, the `404.html`, shared `assets/`, the
 per-surface `_headers`, and the public **status page** (`status/`). The
 pre-remodel pages (`platform`, `solutions`, `how-it-works`, `resources`,
-`company`) were retired 2026-12-05; their URLs now 404 like any unknown path.
+`company`) were retired 2026-12-05; their URLs redirect (301) to the
+homepage section that replaced them (`_redirects`, GitLab #1071).
 
 ## Ethos
 

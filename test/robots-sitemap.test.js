@@ -4,8 +4,8 @@
 // robots.txt used to explain itself with a retired premise — "Application
 // paths on this host are backward-compatibility redirects to
 // app.guideherd.ai" — and Disallow seven paths that now return an ordinary
-// 404 (#254 retired the redirects; test/redirects.test.js pins _redirects
-// empty). A crawler directive that protects nothing while asserting a
+// 404 (#254 retired the redirects; test/redirects.test.js pins that no
+// _redirects rule sends a path to the product). A crawler directive that protects nothing while asserting a
 // routing posture the repo abandoned is worse than no directive.
 //
 // The load-bearing pin here is the LAST one: the sitemap is derived from the

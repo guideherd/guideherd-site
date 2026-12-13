@@ -3,8 +3,9 @@
 # This host serves marketing pages, the legal pages, and the public status
 # page. It carries NO application routes: the apex's backward-compatibility
 # redirects to app.guideherd.ai were retired (#254, owner decision
-# 2026-08-10), `_redirects` is empty and pinned empty by
-# test/redirects.test.js, and /receptionist/, /operations/, /admin/,
+# 2026-08-10), `_redirects` sends no path to the product (its only rules
+# are the retired marketing pages' 301s to the homepage, #1071, pinned by
+# test/redirects.test.js), and /receptionist/, /operations/, /admin/,
 # /manage/, /intake/, /intake-review/ and /documents/ now return an ordinary
 # 404 like any unknown path — verified live 2026-08-22.
 #
