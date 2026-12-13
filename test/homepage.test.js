@@ -118,3 +118,15 @@ test('the Lex screenshot and the single-colour marks switch with the theme', () 
     assert.match(HOME, new RegExp('class="only-light" src="/images/' + pair[1]));
   }
 });
+
+// GitLab #1069 (DJ, 2026-12-12: "I do want synthetic out of it though"): no page a visitor can open on
+// guideherd.ai says "synthetic", in its text, its alt or title attributes, or the script it loads. The raw
+// source is checked, so attributes and scripts count; every top-level page is found, so a new page is
+// covered without editing this list. Written by an AI agent (Claude Code).
+test('no served page says "synthetic" (#1069)', () => {
+  const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')).concat(['status/index.html', 'support.js']);
+  assert.ok(pages.includes('index.html') && pages.length >= 8, 'the served pages were found');
+  for (const page of pages) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, page), 'utf8'), /synthetic/i, page + ' must not say "synthetic"');
+  }
+});
