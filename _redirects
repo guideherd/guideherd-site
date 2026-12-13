@@ -7,3 +7,18 @@
 # token-expiry window. Product surfaces live on app.guideherd.ai; an
 # old apex product path is now an ordinary 404, like any unknown path.
 # The retired /demo path likewise has no rule anywhere (#304).
+#
+# The pre-remodel marketing pages, retired 2026-12-05 (#49), redirect to the
+# homepage section that replaced them, so old links and search results land
+# on a live page (GitLab #1071, DJ 2026-12-13: "fix the 404 pages on the
+# site"). Marketing paths only; nothing here points at app.guideherd.ai.
+/platform       /#product  301
+/platform/      /#product  301
+/how-it-works   /#agents   301
+/how-it-works/  /#agents   301
+/solutions      /          301
+/solutions/     /          301
+/resources      /          301
+/resources/     /          301
+/company        /          301
+/company/       /          301

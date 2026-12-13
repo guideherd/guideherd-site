@@ -25,9 +25,31 @@ const RULES = fs.readFileSync(path.join(__dirname, '..', '_redirects'), 'utf8')
 
 const RETIRED_GROUPS = ['receptionist', 'operations', 'admin', 'manage', 'intake', 'intake-review', 'documents', 'demo'];
 
-test('the apex carries NO redirect rules at all (#254 retirement)', () => {
-  assert.deepEqual(RULES, [],
-    'the legacy apex→app compatibility 302s were retired 2026-08-10; a rule here is a regression');
+// Stale assertion rewritten (GitLab #1071, DJ 2026-12-13: "fix the 404 pages on the site"): the file
+// used to carry no rules at all. Its intent, that no apex path is sent to the product, is kept: the only
+// rules allowed now are the retired marketing pages' 301s to a homepage location. Written by an AI agent
+// (Claude Code).
+const RETIRED_MARKETING = {
+  platform: '/#product', 'how-it-works': '/#agents', solutions: '/', resources: '/', company: '/',
+};
+
+test('the only rules are the retired marketing pages, each a 301 to the homepage (#1071)', () => {
+  const expected = [];
+  for (const [page, to] of Object.entries(RETIRED_MARKETING)) {
+    expected.push({ from: `/${page}`, to, status: '301' }, { from: `/${page}/`, to, status: '301' });
+  }
+  assert.deepEqual(RULES, expected, 'each retired page and its trailing-slash form, and nothing else');
+  for (const r of RULES) {
+    assert.match(r.to, /^\/(#[a-z-]+)?$/, r.from + ' must land on the homepage, never off-site or in the product');
+  }
+});
+
+test('every redirect anchor exists on the homepage (#1071)', () => {
+  const home = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  for (const to of new Set(Object.values(RETIRED_MARKETING))) {
+    const anchor = to.split('#')[1];
+    if (anchor) assert.match(home, new RegExp(`id="${anchor}"`), `index.html must keep id="${anchor}"`);
+  }
 });
 
 test('no retired product path group has any rule — old apex product links 404 like any unknown path', () => {
